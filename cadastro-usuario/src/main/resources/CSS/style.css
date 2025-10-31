@@ -1,0 +1,470 @@
+/**
+ * Stylesheet da Padaria Doce Sabor
+ * Design moderno e responsivo com tema de padaria
+ * 
+ * @author Padaria Doce Sabor
+ * @version 2.0
+ * @since 2025
+ */
+
+/* ====== RESET E CONFIGURAÇÕES GLOBAIS ====== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+:root {
+    --primary-color: #c97842;
+    --primary-dark: #a85721;
+    --primary-light: #f0caa3;
+    --background: #fff8f2;
+    --surface: #ffffff;
+    --text-primary: #4b2e05;
+    --text-secondary: #5a2e0a;
+    --text-light: #8b6b4d;
+    --border: #f2d6b3;
+    --shadow: rgba(0, 0, 0, 0.08);
+    --shadow-hover: rgba(0, 0, 0, 0.12);
+    --success: #d4edda;
+    --success-text: #155724;
+    --success-border: #c3e6cb;
+    --error: #f8d7da;
+    --error-text: #721c24;
+    --error-border: #f5c6cb;
+    --warning: #fff3cd;
+    --warning-text: #856404;
+    --warning-border: #ffeaa7;
+    --border-radius: 16px;
+    --transition: all 0.3s ease;
+}
+
+body {
+    background: linear-gradient(135deg, #fff8f2 0%, #ffeede 100%);
+    color: var(--text-primary);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+/* ====== HEADER ====== */
+header {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    color: var(--surface);
+    text-align: center;
+    padding: 50px 20px;
+    box-shadow: 0 4px 20px var(--shadow);
+    position: relative;
+    overflow: hidden;
+}
+
+header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.1"><path fill="white" d="M30,30 Q50,10 70,30 T90,50 T70,70 T50,90 T30,70 T10,50 T30,30 Z"/></svg>') repeat;
+    background-size: 80px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    position: relative;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+header h1::after {
+    content: '🥖';
+    margin-left: 12px;
+    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.2));
+}
+
+header p {
+    font-size: 1.2rem;
+    font-weight: 300;
+    opacity: 0.95;
+    position: relative;
+}
+
+header span {
+    color: #ffe4c2;
+    font-weight: 600;
+}
+
+/* ====== CONTEÚDO PRINCIPAL ====== */
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+    position: relative;
+}
+
+/* Card do Formulário */
+.card {
+    background: var(--surface);
+    padding: 50px;
+    border-radius: var(--border-radius);
+    box-shadow:
+            0 8px 32px var(--shadow),
+            0 2px 8px rgba(201, 120, 66, 0.1);
+    width: 100%;
+    max-width: 480px;
+    text-align: center;
+    transition: var(--transition);
+    position: relative;
+    border: 1px solid var(--border);
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow:
+            0 12px 40px var(--shadow-hover),
+            0 4px 12px rgba(201, 120, 66, 0.15);
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-color), var(--primary-dark));
+    border-radius: var(--border-radius) var(--border-radius) 0 0;
+}
+
+.card h2 {
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-bottom: 35px;
+    font-size: 1.8rem;
+    position: relative;
+}
+
+.card h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary-color), var(--primary-dark));
+    border-radius: 2px;
+}
+
+/* ====== GRUPOS DE INPUT ====== */
+.input-group {
+    display: flex;
+    align-items: center;
+    background: #fffaf5;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    transition: var(--transition);
+    position: relative;
+}
+
+.input-group:focus-within {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(201, 120, 66, 0.15);
+    background: var(--surface);
+    transform: translateY(-2px);
+}
+
+.input-group i {
+    color: var(--primary-color);
+    margin-right: 12px;
+    font-size: 1.2rem;
+    width: 20px;
+    text-align: center;
+    transition: var(--transition);
+}
+
+.input-group:focus-within i {
+    color: var(--primary-dark);
+    transform: scale(1.1);
+}
+
+.input-group input {
+    border: none;
+    outline: none;
+    flex: 1;
+    background: transparent;
+    color: var(--text-primary);
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+.input-group input::placeholder {
+    color: var(--text-light);
+    font-weight: 300;
+}
+
+.input-group input:focus {
+    background: transparent;
+}
+
+/* Estilo específico para campo de data */
+.input-group input[type="date"] {
+    cursor: pointer;
+}
+
+.input-group input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    background-color: var(--primary-light);
+}
+
+/* ====== BOTÃO ====== */
+button {
+    width: 100%;
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    color: var(--surface);
+    border: none;
+    padding: 16px;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-top: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(168, 87, 33, 0.3);
+}
+
+button:hover::before {
+    left: 100%;
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* ====== MENSAGENS DE FEEDBACK ====== */
+.mensagem {
+    padding: 16px 20px;
+    margin: 20px 0;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: 500;
+    transition: var(--transition);
+    border: 2px solid transparent;
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.mensagem.sucesso {
+    background-color: var(--success);
+    color: var(--success-text);
+    border-color: var(--success-border);
+}
+
+.mensagem.erro {
+    background-color: var(--error);
+    color: var(--error-text);
+    border-color: var(--error-border);
+}
+
+.mensagem.aviso {
+    background-color: var(--warning);
+    color: var(--warning-text);
+    border-color: var(--warning-border);
+}
+
+.mensagem ul {
+    list-style: none;
+    text-align: left;
+    margin-top: 8px;
+}
+
+.mensagem li {
+    margin: 4px 0;
+    padding-left: 20px;
+    position: relative;
+}
+
+.mensagem li::before {
+    content: '•';
+    position: absolute;
+    left: 8px;
+    color: inherit;
+}
+
+/* ====== FOOTER ====== */
+footer {
+    background: var(--surface);
+    color: var(--text-secondary);
+    text-align: center;
+    padding: 25px 20px;
+    font-size: 0.95rem;
+    border-top: 2px solid var(--border);
+    box-shadow: 0 -2px 10px var(--shadow);
+}
+
+footer p {
+    opacity: 0.8;
+    font-weight: 400;
+}
+
+/* ====== RESPONSIVIDADE ====== */
+@media (max-width: 768px) {
+    header {
+        padding: 40px 20px;
+    }
+
+    header h1 {
+        font-size: 2rem;
+    }
+
+    header p {
+        font-size: 1.1rem;
+    }
+
+    .card {
+        padding: 40px 30px;
+        margin: 20px;
+    }
+
+    .card h2 {
+        font-size: 1.6rem;
+    }
+
+    .input-group {
+        padding: 14px 16px;
+    }
+
+    button {
+        padding: 14px;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        padding: 30px 15px;
+    }
+
+    header h1 {
+        font-size: 1.8rem;
+    }
+
+    .card {
+        padding: 30px 20px;
+    }
+
+    .card h2 {
+        font-size: 1.4rem;
+        margin-bottom: 25px;
+    }
+
+    .input-group {
+        padding: 12px 14px;
+        margin-bottom: 16px;
+    }
+
+    .input-group i {
+        font-size: 1.1rem;
+        margin-right: 10px;
+    }
+}
+
+/* ====== ANIMAÇÕES DE CARREGAMENTO ====== */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: var(--surface);
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ====== ESTADOS DE DESABILITADO ====== */
+button:disabled {
+    background: var(--text-light);
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+button:disabled::before {
+    display: none;
+}
+
+.input-group:disabled {
+    background: #f5f5f5;
+    border-color: #ddd;
+    opacity: 0.7;
+}
+
+/* ====== MELHORIAS DE ACESSIBILIDADE ====== */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Foco visível para acessibilidade */
+button:focus-visible,
+.input-group input:focus-visible {
+    outline: 3px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+    :root {
+        --primary-color: #8B4513;
+        --primary-dark: #654321;
+        --border: #000000;
+    }
+
+    .card {
+        border: 2px solid var(--border);
+    }
+}

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Padaria Doce Sabor - Produtos</title>
+    <link rel="stylesheet" href="../CSS/home.css">
+</head>
+<body>
+<header class="header">
+    <h1>🥐 Padaria Doce Sabor</h1>
+    <p>Escolha suas delícias e finalize seu pedido 🍰☕</p>
+</header>
+
+<main class="main-container">
+    <!-- Produtos -->
+    <section class="products-container">
+        <div class="product-card">
+            <img src="/imagens/PaoFrances.png" alt="Pão Francês">
+            <h3>Pão Francês</h3>
+            <p>R$ 0,80 (unidade)</p>
+            <button onclick="adicionarCarrinho('Pão Francês', 0.80)">Adicionar</button>
+        </div>
+
+        <div class="product-card">
+            <img src="/imagens/boloChocolate.png" alt="Bolo de Chocolate">
+            <h3>Bolo de Chocolate</h3>
+            <p>R$ 15,00</p>
+            <button onclick="adicionarCarrinho('Bolo de Chocolate', 15)">Adicionar</button>
+        </div>
+
+        <div class="product-card">
+            <img src="/imagens/Cafe.png" alt="Café com Leite">
+            <h3>Café com Leite</h3>
+            <p>R$ 5,00</p>
+            <button onclick="adicionarCarrinho('Café com Leite', 5)">Adicionar</button>
+        </div>
+
+        <div class="product-card">
+            <img src="/imagens/paoQueijo.png" alt="Pão de Queijo">
+            <h3>Pão de Queijo</h3>
+            <p>R$ 2,50 (unidade)</p>
+            <button onclick="adicionarCarrinho('Pão de Queijo', 2.50)">Adicionar</button>
+        </div>
+
+        <div class="product-card">
+            <img src="/imagens/Croissant.png" alt="Croissant">
+            <h3>Croissant</h3>
+            <p>R$ 6,00</p>
+            <button onclick="adicionarCarrinho('Croissant', 6)">Adicionar</button>
+        </div>
+
+        <div class="product-card">
+            <img src="/imagens/Suco.png" alt="Suco Natural">
+            <h3>Suco Natural</h3>
+            <p>R$ 7,00</p>
+            <button onclick="adicionarCarrinho('Suco Natural', 7)">Adicionar</button>
+        </div>
+
+        <div class="product-card">
+            <img src="/imagens/capuccino.png" alt="Cappuccino">
+            <h3>Cappuccino</h3>
+            <p>R$ 8,00</p>
+            <button onclick="adicionarCarrinho('Cappuccino', 8)">Adicionar</button>
+        </div>
+
+        <div class="product-card">
+            <img src="/imagens/boloCenoura.png" alt="Bolo de Cenoura">
+            <h3>Bolo de Cenoura</h3>
+            <p>R$ 12,00</p>
+            <button onclick="adicionarCarrinho('Bolo de Cenoura', 12)">Adicionar</button>
+
+
+        </div>
+
+        <div class="product-card">
+            <img src="/imagens/baguete.png" alt="Baguete">
+            <h3>Baguete</h3>
+            <p>R$ 4,50</p>
+            <button onclick="adicionarCarrinho('Baguete', 4.50)">Adicionar</button>
+        </div>
+
+        <div class="product-card">
+            <img src="/imagens/TortaMorango.png" alt="Torta de Morango">
+            <h3>Torta de Morango</h3>
+            <p>R$ 18,00</p>
+            <button onclick="adicionarCarrinho('Torta de Morango', 18)">Adicionar</button>
+        </div>
+
+        <div class="product-card">
+            <img src="/imagens/Biscoito.png" alt="Biscoitos Caseiros">
+            <h3>Biscoitos Caseiros</h3>
+            <p>R$ 6,00 (pacote)</p>
+            <button onclick="adicionarCarrinho('Biscoitos Caseiros', 6)">Adicionar</button>
+        </div>
+
+        <div class="product-card">
+            <img src="/imagens/rosquinha.png" alt="Rosquinha">
+            <h3>Rosquinha</h3>
+            <p>R$ 3,00 (unidade)</p>
+            <button onclick="adicionarCarrinho('Rosquinha', 3)">Adicionar</button>
+        </div>
+
+        <div class="product-card">
+            <img src="/imagens/quindin.png" alt="Quindim">
+            <h3>Quindim</h3>
+            <p>R$ 4,00 (unidade)</p>
+            <button onclick="adicionarCarrinho('Quindim', 4)">Adicionar</button>
+        </div>
+
+        <div class="product-card">
+            <img src="/imagens/pastel.png" alt="Pastel">
+            <h3>Pastel</h3>
+            <p>R$ 5,00</p>
+            <button onclick="adicionarCarrinho('Pastel', 5)">Adicionar</button>
+        </div>
+
+        <div class="product-card">
+            <img src="/imagens/paoDoce.png" alt="Pão Doce">
+            <h3>Pão Doce</h3>
+            <p>R$ 3,50</p>
+            <button onclick="adicionarCarrinho('Pão Doce', 3.50)">Adicionar</button>
+        </div>
+
+        <div class="product-card">
+            <img src="/imagens/empada.png" alt="Empada">
+            <h3>Empada</h3>
+            <p>R$ 6,50</p>
+            <button onclick="adicionarCarrinho('Empada', 6.50)">Adicionar</button>
+        </div>
+
+    </section>
+
+    <!-- Carrinho -->
+    <aside class="cart">
+        <h2>🛒 Seu Carrinho</h2>
+        <ul id="carrinho"></ul>
+        <p id="total">Total: R$ 0,00</p>
+        <button class="finalizar" onclick="finalizarPedido()">Finalizar Pedido</button>
+    </aside>
+</main>
+
+<script>
+    let carrinho = [];
+    let total = 0;
+
+    function adicionarCarrinho(produto, preco) {
+        carrinho.push({produto, preco});
+        total += preco;
+        atualizarCarrinho();
+    }
+
+    function atualizarCarrinho() {
+        const lista = document.getElementById("carrinho");
+        lista.innerHTML = "";
+        carrinho.forEach(item => {
+            const li = document.createElement("li");
+            li.textContent = `${item.produto} - R$ ${item.preco.toFixed(2)}`;
+            lista.appendChild(li);
+        });
+        document.getElementById("total").textContent = `Total: R$ ${total.toFixed(2)}`;
+    }
+
+    function finalizarPedido() {
+        alert("Pedido enviado com sucesso!");
+        carrinho = [];
+        total = 0;
+        atualizarCarrinho();
+    }
+</script>
+</body>
+</html>
